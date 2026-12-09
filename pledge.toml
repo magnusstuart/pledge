@@ -33,10 +33,6 @@ sql = "SELECT * FROM posts WHERE user_id = $1"
 ttl = 600
 
 [[queries]]
-name = "insert_user"
-sql = "INSERT INTO users (name, email) VALUES ($1, $2) RETURNING id"
-
-[[queries]]
 name = "get_users_with_posts"
 sql = "SELECT u.id, u.name, p.id AS post_id, p.title FROM users u JOIN posts p ON u.id = p.user_id"
 

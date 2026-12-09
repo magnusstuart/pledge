@@ -123,8 +123,10 @@ The first execution populates the entry. Later executions may be served from cac
 
 ```bash
 curl http://localhost:3000/health
-curl http://localhost:3000/metrics
+curl http://localhost:3000/metrics # Currently not wired up completely
 ```
+
+The metrics endpoint currently provides useful cache-entry and accounted-byte gauges (`pledge_cache_entries` and `pledge_cache_memory_bytes`), refreshed every ten seconds. Hit/miss counters and latency histograms are not yet wired into the wire path, so their zero values do not represent real query activity.
 
 ## Configuration
 

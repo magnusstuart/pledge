@@ -12,3 +12,5 @@
 !README.md
 !seed.sql
 !startdb.sh
+!.github/
+!.github/**

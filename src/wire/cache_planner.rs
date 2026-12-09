@@ -103,7 +103,7 @@ pub(super) async fn find_command_slots(
                 let body = msg[5..].to_vec();
                 let query_content = match (Query { bytes: body }).decode() {
                     Ok(decoded) => decoded,
-                    Err(e) => return Err(Error::new(std::io::ErrorKind::Other, e.message)),
+                    Err(e) => return Err(Error::other(e.message)),
                 };
                 if let Some(cache_plan) = find_template_simple(&query_content.query, client_state) {
                     match get_from_cache(&client_state.app_state, &cache_plan.key) {
@@ -191,8 +191,7 @@ pub(super) async fn find_command_slots(
                 return Ok(cycles);
             }
             _ => {
-                return Err(Error::new(
-                    std::io::ErrorKind::Other,
+                return Err(Error::other(
                     "unexpected message type, the type byte is unrecognized",
                 ));
             }
@@ -385,7 +384,7 @@ async fn apply_parse(
     let parse_content = match (Parse { bytes: body }).decode() {
         Ok(decoded) => decoded,
         Err(e) => {
-            return Err(Error::new(std::io::ErrorKind::Other, e.message));
+            return Err(Error::other(e.message));
         }
     };
     let _ = parse_message(&parse_content, client_state).await;
@@ -406,7 +405,7 @@ async fn apply_bind(
     let bind_content = match (Bind { bytes: body }).decode() {
         Ok(decoded) => decoded,
         Err(e) => {
-            return Err(Error::new(std::io::ErrorKind::Other, e.message));
+            return Err(Error::other(e.message));
         }
     };
     let _ = bind_message(&bind_content, client_state).await;
@@ -426,7 +425,7 @@ async fn apply_describe(
     let describe_content = match (Describe { bytes: body }).decode() {
         Ok(decoded) => decoded,
         Err(e) => {
-            return Err(Error::new(std::io::ErrorKind::Other, e.message));
+            return Err(Error::other(e.message));
         }
     };
     client_state
@@ -441,7 +440,7 @@ async fn apply_close(entry: &ScratchEntry, client_state: &mut ClientState) -> Re
     let close_content = match (Close { bytes: body }).decode() {
         Ok(decoded) => decoded,
         Err(e) => {
-            return Err(Error::new(std::io::ErrorKind::Other, e.message));
+            return Err(Error::other(e.message));
         }
     };
     match close_content.target {

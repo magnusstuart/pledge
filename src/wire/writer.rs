@@ -1,6 +1,5 @@
 use std::ops::Range;
 
-use crate::wire::BufferState;
 
 use super::ReplayTrim;
 
@@ -14,7 +13,7 @@ impl<'a> ByteWriter<'a> {
         Self { buffer, cursor }
     }
     pub(super) fn get_buffer(&self) -> &Vec<u8> {
-        &self.buffer
+        self.buffer
     }
 
     pub(super) fn slice_out_section(&self, start: usize, end: usize) -> Vec<u8> {
@@ -69,7 +68,7 @@ impl<'a> ByteWriter<'a> {
 
         self.buffer
             .drain((section.start - offset)..(section.end - offset));
-        return offset + section.end - section.start;
+        offset + section.end - section.start
     }
     // pub(super) fn merge_cache_commands(&mut self, commands: &BTreeMap<u16, CacheCommand>) {
     //     let reader_buffer = self.buffer.clone();

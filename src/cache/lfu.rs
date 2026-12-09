@@ -107,11 +107,10 @@ impl CacheInner {
     }
 
     pub(super) fn remove_if_expired(&mut self, key: &str) {
-        if let Some(entry) = self.entries.get(key) {
-            if entry.expires_at >= Instant::now() {
+        if let Some(entry) = self.entries.get(key)
+            && entry.expires_at >= Instant::now() {
                 return; // no longer expired
             }
-        }
         self.remove(key);
     }
 

@@ -1,10 +1,9 @@
 use std::collections::HashMap;
 
 use tokio::{
-    io::AsyncReadExt,
     net::{
         TcpListener, TcpStream,
-        tcp::{OwnedReadHalf, OwnedWriteHalf},
+        tcp::OwnedWriteHalf,
     },
     sync::mpsc,
 };
@@ -15,8 +14,7 @@ use messages::Decode;
 
 use crate::{AppState, wire::types::BufferState};
 use crate::{config::DatabaseConfig, wire::types::Scratch};
-use reader::ByteReader;
-use types::{ClientState, CommandSlot, DBState, ReplayTrim};
+use types::{ClientState, DBState, ReplayTrim};
 
 use message_framer::MessageFramer;
 
@@ -61,7 +59,7 @@ pub async fn listener_start(listener: TcpListener, app_state: &AppState) {
 async fn connect_to_db(database_config: &DatabaseConfig) -> Result<TcpStream, String> {
     match TcpStream::connect(format!("{}:{}", database_config.host, database_config.port)).await {
         Ok(stream) => Ok(stream),
-        Err(err) => return Err(err.to_string()),
+        Err(err) => Err(err.to_string()),
     }
 }
 
@@ -138,7 +136,7 @@ async fn spawn_tasks(client_stream: TcpStream, db_stream: TcpStream, app_state: 
     });
 
     // TODO! Something with proper shutdown of the handles
-    let handles = tokio::join!(client_spawn, db_spawn);
+    let _handles = tokio::join!(client_spawn, db_spawn);
 }
 
 pub(super) async fn stream_try_write(stream: &OwnedWriteHalf, buf: &[u8]) -> Option<usize> {

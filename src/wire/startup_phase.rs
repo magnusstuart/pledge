@@ -32,7 +32,7 @@ pub(super) async fn startup_state_handling(
                     }
                 };
                 super::stream_try_write(
-                    &db_write,
+                    db_write,
                     &client_state.buffer_state.buffer[..client_buffer_data_length],
                 )
                 .await;
@@ -46,7 +46,7 @@ pub(super) async fn startup_state_handling(
                         }
                     };
                 super::stream_try_write(
-                    &client_write,
+                    client_write,
                     &db_state.buffer_state.buffer[..db_buffer_data_length],
                 )
                 .await;
@@ -72,7 +72,7 @@ pub(super) async fn startup_state_handling(
                     }
                 };
                 super::stream_try_write(
-                    &db_write,
+                    db_write,
                     &client_state.buffer_state.buffer[..client_buffer_data_length],
                 )
                 .await;
@@ -86,7 +86,7 @@ pub(super) async fn startup_state_handling(
                         }
                     };
                 super::stream_try_write(
-                    &client_write,
+                    client_write,
                     &db_state.buffer_state.buffer[..db_buffer_data_length],
                 )
                 .await;

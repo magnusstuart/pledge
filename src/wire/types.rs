@@ -12,14 +12,14 @@ use crate::{
     cache::lfu::CachedResponse,
     wire::{
         messages::{
-            BindMessageContent, DescribeMessageContent, ExecuteMessageContent, ParseMessageContent,
+            BindMessageContent, DescribeMessageContent, ParseMessageContent,
         },
         writer::ByteWriter,
     },
 };
 use tokio::{
     io::AsyncReadExt,
-    net::tcp::{OwnedReadHalf, OwnedWriteHalf},
+    net::tcp::OwnedReadHalf,
 };
 
 #[derive(Debug)]

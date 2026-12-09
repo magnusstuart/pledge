@@ -11,16 +11,11 @@ use crate::{
     AppState,
     cache::lfu::CachedResponse,
     wire::{
-        messages::{
-            BindMessageContent, DescribeMessageContent, ParseMessageContent,
-        },
+        messages::{BindMessageContent, DescribeMessageContent, ParseMessageContent},
         writer::ByteWriter,
     },
 };
-use tokio::{
-    io::AsyncReadExt,
-    net::tcp::OwnedReadHalf,
-};
+use tokio::{io::AsyncReadExt, net::tcp::OwnedReadHalf};
 
 #[derive(Debug)]
 pub(super) enum WireProtocolStates {

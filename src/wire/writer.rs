@@ -1,6 +1,5 @@
 use std::ops::Range;
 
-
 use super::ReplayTrim;
 
 pub(super) struct ByteWriter<'a> {

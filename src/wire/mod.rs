@@ -1,10 +1,7 @@
 use std::collections::HashMap;
 
 use tokio::{
-    net::{
-        TcpListener, TcpStream,
-        tcp::OwnedWriteHalf,
-    },
+    net::{TcpListener, TcpStream, tcp::OwnedWriteHalf},
     sync::mpsc,
 };
 

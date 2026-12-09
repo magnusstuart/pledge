@@ -162,17 +162,20 @@ ttl = 300
 
 Only configure deterministic, read-only queries. Adding a write query as a cache template is unsupported and can produce incorrect behavior.
 
-## Benchmark status
+## Preliminary performance
 
 Current local benchmarks demonstrate workload-specific cache-hit improvements; they do not establish a universal speedup or Pledge’s throughput ceiling.
 
-Observed results include:
+| Workload | Uncached execution | Warm-cache execution |
+| --- | ---: | ---: |
+| Expensive parameterized ILIKE/join query | ~490ms | 48–59µs |
+| Query returning a 3.3MB result | ~550ms | ~2.5ms |
 
-- Approximately 48–59µs for a warm cache hit versus roughly 490ms for the tested expensive uncached query
-- Approximately 17.3k requests/second at 50 concurrent clients, with the benchmark client appearing CPU-bound
-- A 3.3MB result workload decreasing from roughly 550ms to 2.5ms
+A separate concurrency run reached approximately 17.3k requests/second at 50 concurrent clients, with the benchmark client appearing CPU-bound. This does not measure Pledge’s maximum throughput.
 
-These measurements primarily show the benefit of avoiding repeated execution of expensive queries. Direct-Postgres, proxy-miss, passthrough, tail-latency, and cheap-query overhead measurements still need to be expanded.
+These results come from a local development setup with Pledge and Postgres on the same machine. Full hardware details and a reproducible benchmark methodology have not yet been published, so treat the numbers as preliminary development evidence rather than independent benchmark results.
+
+The measurements primarily show the benefit of avoiding repeated execution of expensive queries. Direct-Postgres, proxy-miss, passthrough, tail-latency, and cheap-query overhead measurements still need to be expanded.
 
 ## Roadmap
 

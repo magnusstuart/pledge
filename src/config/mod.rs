@@ -11,9 +11,14 @@ pub struct Config {
     pub server: ServerConfig,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Clone)]
 pub struct DatabaseConfig {
     pub url: String,
+    pub host: String,
+    pub port: String,
+    pub user: String,
+    pub password: String,
+    pub database: String,
 }
 
 pub struct CacheSettings {
@@ -30,18 +35,12 @@ pub struct CacheConfig {
 }
 impl CacheConfig {
     pub fn get_cache_settings(&self) -> CacheSettings {
-        let global_ttl = match self.global_ttl {
-            Some(ttl) => ttl,
-            None => 60, // Default to 60 second TTL
-        };
-        let cache_size = match self.max_size_mib {
-            Some(size) => size,
-            None => 100, // Default to 100MiB cache size
-        };
+        let global_ttl = self.global_ttl.unwrap_or(60);
+        let cache_size = self.max_size_mib.unwrap_or(100);
 
         let cache_shards = match self.cache_shards {
             Some(shards) => shards as usize,
-            None => 16 as usize,
+            None => 16_usize,
         };
         CacheSettings {
             global_ttl,

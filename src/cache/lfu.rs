@@ -122,10 +122,15 @@ impl CacheInner {
     }
 
     pub(super) fn insert(&mut self, key: String, data: Arc<CachedResponse>, expires_at: Instant) {
+        let counter = self
+            .entries
+            .get(&key)
+            .map_or(1, |existing| existing.counter.load(Ordering::Relaxed));
+
         let entry = Entry {
             data,
             expires_at,
-            counter: AtomicU64::new(1),
+            counter: AtomicU64::new(counter),
         };
         let entry_size = entry.get_size(&key);
         if entry_size > self.max_size_bytes {

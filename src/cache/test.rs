@@ -70,15 +70,14 @@ fn helper_create_vector(size: u64) -> Vec<u8> {
 }
 
 #[cfg(test)]
-fn helper_insert_entry(
-    key: &str,
-    data: Arc<CachedResponse>,
-    expires_in: u64,
-    inner: &mut CacheInner,
-) {
+fn helper_insert_entry(key: &str, data: Vec<u8>, expires_in: u64, inner: &mut CacheInner) {
     inner.insert(
         key.to_string(),
-        data,
+        Arc::new(CachedResponse {
+            data,
+            param_desc: None,
+            row_desc: None,
+        }),
         Instant::now() + Duration::from_secs(expires_in),
     );
 }
@@ -127,7 +126,11 @@ fn test_remove() {
     let mut inner = CacheInner::new(10 * 1024 * 1024);
     inner.insert(
         "key1".to_string(),
-        b"value1".to_vec(),
+        Arc::new(CachedResponse {
+            data: b"value1".to_vec(),
+            row_desc: None,
+            param_desc: None,
+        }),
         Instant::now() + Duration::from_secs(60),
     );
 
@@ -142,16 +145,34 @@ fn test_insert_duplicate_key_updates_value() {
     let mut inner = CacheInner::new(10 * 1024 * 1024);
     inner.insert(
         "key1".to_string(),
-        b"value1".to_vec(),
+        Arc::new(CachedResponse {
+            data: b"value1".to_vec(),
+            param_desc: None,
+            row_desc: None,
+        }),
         Instant::now() + Duration::from_secs(60),
     );
     inner.insert(
         "key1".to_string(),
-        b"updated".to_vec(),
+        Arc::new(CachedResponse {
+            data: b"updated".to_vec(),
+            param_desc: None,
+            row_desc: None,
+        }),
         Instant::now() + Duration::from_secs(60),
     );
 
-    assert_eq!(inner.get("key1"), (Some(b"updated".to_vec()), false));
+    assert_eq!(
+        inner.get("key1"),
+        (
+            Some(Arc::new(CachedResponse {
+                data: b"updated".to_vec(),
+                param_desc: None,
+                row_desc: None
+            })),
+            false
+        )
+    );
     assert_eq!(inner.entries.len(), 1);
 }
 
@@ -162,12 +183,26 @@ fn test_ttl_expiration() {
     let mut inner = CacheInner::new(10 * 1024 * 1024);
     inner.insert(
         "key1".to_string(),
-        b"value1".to_vec(),
+        Arc::new(CachedResponse {
+            data: b"value1".to_vec(),
+            param_desc: None,
+            row_desc: None,
+        }),
         Instant::now() + Duration::from_secs(1),
     ); // 1 second TTL
 
     // Should exist immediately
-    assert_eq!(inner.get("key1"), (Some(b"value1".to_vec()), false));
+    assert_eq!(
+        inner.get("key1"),
+        (
+            Some(Arc::new(CachedResponse {
+                data: b"value1".to_vec(),
+                param_desc: None,
+                row_desc: None
+            })),
+            false
+        )
+    );
 
     // Wait for expiration
     sleep(Duration::from_secs(2));
@@ -269,7 +304,7 @@ fn test_counter_increment() {
 
 #[test]
 fn test_reinsert_preserves_counter() {
-    let mut inner = CacheInner::new(1 * 1024 * 1024);
+    let mut inner = CacheInner::new(1024 * 1024);
     helper_insert_entry("key1", vec![1], 60, &mut inner);
 
     assert_eq!(
@@ -476,7 +511,11 @@ fn test_concurrent_inserts_and_gets() {
         handles.push(thread::spawn(move || {
             cache.insert(
                 format!("key{}", i),
-                vec![i as u8],
+                CachedResponse {
+                    data: vec![i as u8],
+                    param_desc: None,
+                    row_desc: None,
+                },
                 Instant::now() + Duration::from_secs(60),
             );
         }));

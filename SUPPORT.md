@@ -26,7 +26,7 @@ PostgreSQL protocol capabilities supported by Pledge, independent of any particu
 Rows describe complete client-facing flows rather than individual wire bytes.
 
 | Feature | State | Client-visible behavior | Evidence | Notes |
-| --- | --- | --- | --- | --- |
+| ------- | ----- | ----------------------- | -------- | ----- |
 | Simple query (Q), single statement | implemented-untested | Exact-template hits replay cached responses; misses and unconfigured queries are forwarded to Postgres |  |  |
 | Simple query (Q), multi-statement string |  |  |  |  |
 | Extended query flow |  |  |  |  |

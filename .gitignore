@@ -13,5 +13,7 @@
 !seed.sql
 !startdb.sh
 !SUPPORT.md
+!.markdownlint.json
+!.prettierrc.json
 !.github/
 !.github/**

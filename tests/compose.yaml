@@ -1,0 +1,17 @@
+services:
+  postgres-correctness-reference:
+    image: postgres:19.0-alpine
+    restart: always
+    shm_size: 64mb
+    environment:
+      POSTGRES_PASSWORD: test123
+    ports:
+      - 5432:5432
+  postgres-correctness-pledge:
+    image: postgres:19.0-alpine
+    restart: always
+    shm_size: 64mb
+    environment:
+      POSTGRES_PASSWORD: test123
+    ports:
+      - 5433:5432

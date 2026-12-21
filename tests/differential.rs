@@ -1,17 +1,22 @@
 mod support;
 
+async fn setup() {}
+
 #[tokio::test]
-async fn test() {
-    let postgrest_client = match support::client::create_client("asdasd") {
-        Ok(client) => client,
-        Err(_) => {
-            return;
-        }
-    };
-    let pledge_client = match support::client::create_client("asdasd") {
-        Ok(client) => client,
-        Err(_) => {
-            return;
-        }
-    };
+async fn example_test() {
+    let postgrest_client =
+        match support::client::create_client("postgres://postgres:test123@localhost:5432/").await {
+            Ok(client) => client,
+            Err(_) => {
+                return assert!(false);
+            }
+        };
+    let pledge_client =
+        match support::client::create_client("postgres://postgres:test123@localhost:5433/").await {
+            Ok(client) => client,
+            Err(_) => {
+                return assert!(false);
+            }
+        };
+    assert!(true)
 }

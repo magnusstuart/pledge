@@ -1,6 +1,5 @@
 use tokio_postgres;
 
-#[tokio::main]
 pub async fn create_client(
     connection_str: &str,
 ) -> Result<
@@ -11,6 +10,5 @@ pub async fn create_client(
     tokio_postgres::Error,
 > {
     let client = tokio_postgres::connect(connection_str, tokio_postgres::NoTls).await?;
-    println!("maoam");
     Ok(client)
 }

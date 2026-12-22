@@ -28,6 +28,9 @@ jobs:
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2
 
+      - name: Setup Docker Compose
+        uses: docker/setup-compose-action@v2
+
       - name: Check formatting
         run: cargo fmt --all -- --check
 
@@ -35,4 +38,4 @@ jobs:
         run: cargo clippy --locked --all-targets
 
       - name: Run tests
-        run: cargo test --locked --all-targets
+        run: bash scripts/correctness.sh

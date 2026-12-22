@@ -11,9 +11,13 @@
 !NOTICE
 !README.md
 !seed.sql
-!startdb.sh
+!scripts/
+!scripts/startdb.sh
+!scripts/correctness.sh
 !SUPPORT.md
 !.markdownlint.json
 !.prettierrc.json
 !.github/
 !.github/**
+!tests/
+!tests/**

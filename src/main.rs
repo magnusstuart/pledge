@@ -16,7 +16,7 @@ use crate::{
 
 #[tokio::main]
 async fn main() {
-    let config = config::load_config().expect("Failed to load config");
+    let config = config::load_config("pledge.toml").expect("Failed to load config");
     let matcher = Arc::new(QueryMatcher::new(&config));
 
     let cache_config = config.cache.get_cache_settings();

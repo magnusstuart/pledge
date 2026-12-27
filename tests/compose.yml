@@ -1,6 +1,6 @@
 services:
   postgres-correctness-reference:
-    image: postgres:19.0-alpine
+    image: postgres:19.0
     restart: always
     shm_size: 64mb
     environment:
@@ -15,7 +15,7 @@ services:
       retries: 5
       start_period: 20s
   postgres-correctness-pledge:
-    image: postgres:19.0-alpine
+    image: postgres:19.0
     restart: always
     shm_size: 64mb
     environment:
@@ -29,3 +29,9 @@ services:
       timeout: 5s
       retries: 5
       start_period: 20s
+  # pledge:
+  #   depends_on:
+  #     - postgres-correctness-pledge
+  #   build:
+  #     context: .
+  #     dockerfile: pledge.dockerfile

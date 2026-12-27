@@ -21,16 +21,17 @@ pub fn create_router(state: AppState) -> Router {
 pub async fn run_server(server_config: &ServerConfig, state: AppState) {
     let routes = create_router(state.clone());
     let cloned_routes = routes.clone();
+    let wire_port = server_config.wire_port;
     let port = server_config.port;
 
     tokio::spawn(async move {
-        let listener = match tokio::net::TcpListener::bind(format!("0.0.0.0:{}", 1337)).await {
+        let listener = match tokio::net::TcpListener::bind(format!("0.0.0.0:{}", wire_port)).await {
             Ok(listener) => {
-                println!("Server listening on HTTP on port {}", 1337);
+                println!("Server listening on HTTP on port {}", wire_port);
                 listener
             }
             Err(err) => {
-                eprintln!("Failed to bind to port {}: {}", 1337, err);
+                eprintln!("Failed to bind to port {}: {}", wire_port, err);
                 return;
             }
         };

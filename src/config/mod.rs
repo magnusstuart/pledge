@@ -13,7 +13,6 @@ pub struct Config {
 
 #[derive(Debug, Deserialize, Clone)]
 pub struct DatabaseConfig {
-    pub url: String,
     pub host: String,
     pub port: String,
     pub user: String,
@@ -52,14 +51,15 @@ impl CacheConfig {
 
 #[derive(Debug, Deserialize)]
 pub struct ServerConfig {
+    pub wire_port: u16,
     pub port: u16,
     pub https_port: Option<u16>,
     pub tls_cert_path: Option<String>,
     pub tls_key_path: Option<String>,
 }
 
-pub fn load_config() -> Result<Config, Box<dyn std::error::Error>> {
-    let contents = fs::read_to_string("pledge.toml")?;
-    let config: Config = toml::from_str(&contents)?;
+pub fn load_config(path: &str) -> Result<Config, Box<dyn std::error::Error>> {
+    let contents = fs::read(path)?;
+    let config: Config = toml::from_slice(&contents)?;
     Ok(config)
 }

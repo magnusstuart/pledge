@@ -1,6 +1,6 @@
 # pledge.toml
 [database]
-url = "postgres://postgres:password@localhost:5432/pledge"
+# url = "postgres://postgres:password@localhost:5432/pledge"
 host = "localhost"
 port = "5432"
 user = "postgres"
@@ -12,6 +12,7 @@ global_ttl = 30
 max_size_mib = 1000
 
 [server]
+wire_port = 1337
 port = 3000
 #https_port = 3001
 #tls_cert_path = "certs/test-cert.pem"

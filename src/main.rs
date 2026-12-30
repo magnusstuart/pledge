@@ -1,4 +1,4 @@
-use std::{sync::Arc, time::Duration};
+use std::{env, sync::Arc, time::Duration};
 
 mod cache;
 mod config;
@@ -16,7 +16,11 @@ use crate::{
 
 #[tokio::main]
 async fn main() {
-    let config = config::load_config().expect("Failed to load config");
+    let config_path = match env::var("CONFIG_PATH") {
+        Ok(path) => path,
+        Err(_) => "pledge.toml".to_string(),
+    };
+    let config = config::load_config(&config_path).expect("Failed to load config");
     let matcher = Arc::new(QueryMatcher::new(&config));
 
     let cache_config = config.cache.get_cache_settings();

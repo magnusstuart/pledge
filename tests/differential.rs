@@ -12,7 +12,7 @@ async fn example_test() {
             }
         };
     let pledge_client =
-        match support::client::create_client("postgres://postgres:test123@localhost:5433/").await {
+        match support::client::create_client("postgres://postgres:test123@localhost:5434/").await {
             Ok(client) => client,
             Err(_) => {
                 return assert!(false);
